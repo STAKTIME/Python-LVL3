@@ -1,5 +1,6 @@
 from random import randint
 import requests
+from datetime import datetime, timedelta
 
 class Pokemon:
     pokemons = {}
@@ -11,6 +12,7 @@ class Pokemon:
         self.name = self.get_name()
         self.power = randint(10, 100)
         self.hp = randint(50, 100)
+        self.last_feed_time = datetime.now()
 
         Pokemon.pokemons[pokemon_trainer] = self
 
@@ -72,16 +74,27 @@ class Pokemon:
             enemy. hp = 0
             return f"Противник (enemy.pokemon_trainer) повержен.\nПобедил {self.pokemon_trainer}!"
 
+    def feed(self, feed_interval=60, hp_increase=10 ):
+        current_time = datetime.now()
+        delta_time = timedelta(seconds=feed_interval)
+        if (current_time - self.last_feed_time) > delta_time:
+            self.hp += hp_increase
+            self.last_feed_time = current_time
+            return f"Здоровье покемона увеличено. Текущее здоровье: {self.hp}"
+        else:
+            return f"Следующее время кормления покемона: {current_time+delta_time}"
 
+        
 class Wizard(Pokemon):
     def __init__(self, pokemon_trainer):
     # Наследование конструктора супер-класса
         super().__init__(pokemon_trainer)
 
     def attack(self, enemy):
-    # Наследование метода атаки
         return super().attack(enemy)
 
+    def feed(self):
+            return super().feed(hp_increase=20)
 
 class Fighter(Pokemon):
     def __init__(self, pokemon_trainer):
@@ -95,4 +108,8 @@ class Fighter(Pokemon):
         self. power -= super_power
         return result + f"\боец применил супер-атаку силой: {super_power}"
 
-        
+    def feed(self):
+        return super().feed(feed_interval=30)
+    
+
+    

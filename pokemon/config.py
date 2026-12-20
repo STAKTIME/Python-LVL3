@@ -1,1 +1,1 @@
-token = "8356069365:AAGAfK_74llDxOUMNbCu-h2Tb5Bzyu9huys"
+token = "а вот нету тут токена хы :)"

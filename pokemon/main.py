@@ -34,5 +34,24 @@ def attack_pok(message):
     else:
             bot.send_message(message.chat.id, "Чтобы атаковать, нужно ответить на сообщения того, кого хочешь атаковать")
 
+
+@bot.message_handler(commands=['info'])
+def info_pok(message):
+    if message.from_user.username in Pokemon.pokemons.keys():
+        pokemon = Pokemon.pokemons[message.from_user.username]
+        bot.send_message(message.chat.id, pokemon.into())
+    else:
+        bot.send_message(message.chat.id, "У тебя нет покемона. Создай его командой /go")
+
+
+@bot.message_handler(commands=['feed'])
+def feed_pok(message):
+    if message.from_user.username in Pokemon.pokemons.keys():
+        pokemon = Pokemon.pokemons[message.from_user.username]
+        feed_result = pokemon.feed()
+        bot.send_message(message.chat.id, feed_result)
+    else:
+        bot.send_message(message.chat.id, "У тебя нет покемона. Создай его командой /go")
+
 print("Бот запущен")
 bot.infinity_polling(none_stop=True)
